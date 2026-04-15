@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives — Aura AI</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="brand-name">Road Defect Analytics</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Neural Scan</span>
+                </a>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Intelligence</span>
+                </a>
+                <a href="history.html" class="nav-link active">
+                    <i class="fa-solid fa-folder-tree"></i>
+                    <span>Archives</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="text-dim">Engine Version</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-main fw-bold">v2.4.0-Stable</span>
+                    <i class="fa-solid fa-circle-check text-emerald"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Operating Stage -->
+        <main class="main-stage">
+            <div class="panel-header">
+                <div>
+                    <h2>Intel Archives</h2>
+                    <p>Historical record of all successful neural scan operations.</p>
+                </div>
+                <button id="clearHistoryBtn" class="btn-ghost-aura text-pink" style="border-color: rgba(244, 114, 182, 0.2);">
+                    <i class="fa-solid fa-trash-can me-2"></i> Purge Memory
+                </button>
+            </div>
+
+            <div class="row g-4" id="historyGrid">
+                <!-- Archive cards injected here -->
+            </div>
+
+            <div id="emptyState" class="d-none text-center py-5">
+                <div class="animate-float">
+                    <i class="fa-solid fa-box-open text-dim mb-4" style="font-size: 5rem; opacity: 0.3;"></i>
+                </div>
+                <h3 class="text-muted">Archive Void</h3>
+                <p class="text-dim">No historical scans detected in the local data bank.</p>
+                <a href="index.html" class="btn-primary-aura mt-3">Start First Scan</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/history.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligence Center — Aura AI</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="brand-name">Road Defect Analytics</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Neural Scan</span>
+                </a>
+                <a href="dashboard.html" class="nav-link active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Intelligence</span>
+                </a>
+                <a href="history.html" class="nav-link">
+                    <i class="fa-solid fa-folder-tree"></i>
+                    <span>Archives</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="text-dim">Engine Version</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-main fw-bold">v2.4.0-Stable</span>
+                    <i class="fa-solid fa-circle-check text-emerald"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Operating Stage -->
+        <main class="main-stage">
+
+            <!-- Top Insights Row -->
+            <div class="top-stats-row">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Aura Score</h5>
+                        <div class="value" id="safetyScore">0</div>
+                    </div>
+                    <i class="fa-solid fa-shield-heart stat-icon text-emerald"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Anomalies</h5>
+                        <div class="value" id="totalDefects">0</div>
+                    </div>
+                    <i class="fa-solid fa-sensor-triangle-exclamation stat-icon text-amber"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Surface Area</h5>
+                        <div class="value" id="areaPct">0%</div>
+                    </div>
+                    <i class="fa-solid fa-vector-square stat-icon text-indigo"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Logistics OpEx</h5>
+                        <div class="value" id="estCost">$0</div>
+                    </div>
+                    <i class="fa-solid fa-box-tissue stat-icon text-cyan"></i>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Data Visualization Sector -->
+                <section class="content-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Intelligence Output</h2>
+                            <p>Deep neural analysis of the latest reconnaissance scan.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-lg-12">
+                            <div class="preview-stage">
+                                <img id="processedImage" src="" alt="Neural Intelligence Output">
+                                <div class="scan-overlay">
+                                    <div class="scan-pulse" style="animation-duration: 8s; opacity: 0.3;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <div class="aura-table-container">
+                                <table class="aura-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ref ID</th>
+                                            <th>Classification</th>
+                                            <th>Confidence</th>
+                                            <th>Surface %</th>
+                                            <th>Threat Level</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="defectTableBody">
+                                        <!-- Managed by dashboard.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics Sidebar -->
+                <aside class="d-flex flex-column gap-3">
+                    <div class="info-card">
+                        <h4><i class="fa-solid fa-chart-pie"></i> Distribution</h4>
+                        <div style="height: 200px; position: relative;">
+                            <canvas id="typeDoughnutChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4><i class="fa-solid fa-compass"></i> Spatial Density</h4>
+                        <div style="height: 200px; position: relative;">
+                            <canvas id="spatialRadarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="info-card flex-grow-1">
+                        <h4><i class="fa-solid fa-microchip"></i> Node Telemetry</h4>
+                        <div class="d-flex flex-column gap-2 mt-2">
+                            <div class="d-flex justify-content-between p-2 bg-card rounded">
+                                <span class="text-dim small">GPU Clock</span>
+                                <span class="text-gold small fw-bold">1950 MHz</span>
+                            </div>
+                            <div class="d-flex justify-content-between p-2 bg-card rounded">
+                                <span class="text-dim small">VRAM Used</span>
+                                <span class="text-purple small fw-bold">2.4 GB</span>
+                            </div>
+                            <div class="d-flex justify-content-between p-2 bg-card rounded">
+                                <span class="text-dim small">Inference</span>
+                                <span class="text-cyan small fw-bold">42ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/chart.min.js"></script>
+    <script src="assets/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura AI — Road Intelligence Platform</title>
+    <link rel="stylesheet" href="assets/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="brand-name">Road Defect Analytics</div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Neural Scan</span>
+                </a>
+                <a href="dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Intelligence</span>
+                </a>
+                <a href="history.html" class="nav-link">
+                    <i class="fa-solid fa-folder-tree"></i>
+                    <span>Archives</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="text-dim">Engine Version</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-main fw-bold">v2.4.0-Stable</span>
+                    <i class="fa-solid fa-circle-check text-emerald"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Operating Stage -->
+        <main class="main-stage">
+
+            <!-- Top Insights Row (New Feature) -->
+            <div class="top-stats-row">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Scanning Now</h5>
+                        <div class="value">Active</div>
+                    </div>
+                    <i class="fa-solid fa-tower-broadcast stat-icon text-blue"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Network Load</h5>
+                        <div class="value">12.4%</div>
+                    </div>
+                    <i class="fa-solid fa-server stat-icon text-indigo"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>Environment</h5>
+                        <div class="value">24°C / Sunny</div>
+                    </div>
+                    <i class="fa-solid fa-cloud-sun stat-icon text-cyan"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h5>AI Fidelity</h5>
+                        <div class="value">99.8%</div>
+                    </div>
+                    <i class="fa-solid fa-brain stat-icon text-emerald"></i>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Primary Scan Sector -->
+                <section class="content-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Initiate Neural Scan</h2>
+                            <p>Upload surface imagery for deep architectural analysis.</p>
+                        </div>
+                        <div
+                            class="user-pill d-flex align-items-center gap-3 bg-card p-2 rounded-pill px-3 border-glass">
+                            <span class="text-muted small">Admin Node</span>
+                            <div class="avatar-mini bg-blue rounded-circle" style="width: 30px; height: 30px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="uploadContainer" class="flex-grow-1 d-flex flex-column">
+                        <form id="uploadForm" class="h-100 d-flex flex-column">
+                            <div class="upload-zone" id="dropZone">
+                                <i class="fa-solid fa-upload"></i>
+                                <h4>Ready for Data Ingestion</h4>
+                                <p>Drag and drop image or click to choose from directory</p>
+                                <input type="file" id="imageInput" class="file-hidden" accept="image/*" required>
+                            </div>
+
+                            <div class="preview-area mt-4 d-none" id="previewContainer">
+                                <div class="preview-stage">
+                                    <img id="imagePreview" src="" alt="Neural Preview">
+                                    <div class="scan-overlay d-none" id="scanOverlay">
+                                        <div class="scan-pulse"></div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <button type="button" class="btn-ghost-aura" id="resetBtn">Eject Task</button>
+                                    <button type="submit" class="btn-primary-aura" id="submitBtn">
+                                        <i class="fa-solid fa-bolt"></i> Compute Defect Map
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Neural Terminal (New Feature) -->
+                    <div class="terminal-panel d-none" id="terminalLog">
+                        <div class="log-entry"><span>[SYS]</span> Bootstrapping YOLO Weights...</div>
+                        <div class="log-entry"><span>[SYS]</span> Allocating GPU Memory...</div>
+                        <div class="log-entry"><span>[AI]</span> Initializing Feature Extraction...</div>
+                    </div>
+                </section>
+
+                <!-- Secondary Intelligence Sector -->
+                <aside class="d-flex flex-column gap-3">
+                    <div class="info-card">
+                        <h4><i class="fa-solid fa-microchip"></i> AI Confidence</h4>
+                        <p class="text-dim small">Real-time certainty level for detected anomalies.</p>
+                        <div class="confidence-gauge">
+                            <div class="gauge-fill" id="confidenceGauge"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span class="text-muted small">Accuracy Target</span>
+                            <span class="text-main small fw-bold" id="confidenceValue">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="info-card flex-grow-1">
+                        <h4><i class="fa-solid fa-circle-info"></i> Operation Notes</h4>
+                        <div class="notes-list mt-3">
+                            <div class="note-item mb-3 p-2 bg-card rounded border-glass telemetry-item">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-blue small fw-bold">PROTOCOL UPGRADE</span>
+                                    <span class="text-dim smaller">Just now</span>
+                                </div>
+                                <p class="text-muted smaller mb-0">Engine v2.4 activated. YOLO-v8 weights loaded with
+                                    enhanced pothole precision.</p>
+                            </div>
+                            <div class="note-item p-2 bg-card rounded border-glass telemetry-item">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-indigo small fw-bold">CALIBRATION</span>
+                                    <span class="text-dim smaller">4h ago</span>
+                                </div>
+                                <p class="text-muted smaller mb-0">Global illumination compensation adjusted for
+                                    reflective asphalt surfaces.</p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
